@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<form th:action="@{/admin/add}" th:object="${movie}" method="post">
+
+	<input th:field="*{title}" placeholder="Title">
+	<input th:field="*{genre}" placeholder="Genre">
+	<input th:field="*{year}" placeholder="Year">
+	<input th:field="*{description}" placeholder="Description">
+
+	<button>Add</button>
+</form>
+
+<hr>
+
+<ul>
+	<li th:each="m : ${movies}">
+		<span th:text="${m.title}"></span>
+		|
+		<a th:href="@{/admin/delete/{id}(id=${m.id})}">
+			Delete
+		</a>
+	</li>
+</ul>
+
+<a href="/logout">Logout</a>
+
+</body>
+</html>

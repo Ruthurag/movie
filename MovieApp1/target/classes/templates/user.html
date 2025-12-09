@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Available Movies</h2>
+
+<ul>
+	<li th:each="m : ${movies}" th:text="${m.title}">
+	</li>
+</ul>
+
+<a href="/logout">Logout</a>
+
+</body>
+</html>
